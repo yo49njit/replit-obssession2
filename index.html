@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ok so real quick... 👀</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #1a1035;
+    font-family: 'Nunito Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  .rainbow-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff6b6b, #ffa94d, #ffd43b, #69db7c, #4dabf7, #cc5de8, #ff6b6b);
+    background-size: 200% 100%;
+    animation: slide 3s linear infinite;
+    z-index: 1000;
+  }
+
+  @keyframes slide {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+
+  .card {
+    background: #2a1f5e;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 28px;
+    padding: 44px 40px;
+    max-width: 500px;
+    width: 92%;
+    text-align: center;
+    position: relative;
+    margin: 40px auto;
+    overflow: visible;
+  }
+
+  h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  h1 span { color: #ff6eb4; }
+
+  .subtitle {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .big-emoji {
+    font-size: 3.8rem;
+    margin-bottom: 16px;
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .steps-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .dot {
+    height: 6px;
+    width: 30px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.18);
+    transition: background 0.4s;
+  }
+
+  .dot.active { background: #ff6eb4; }
+  .dot.done { background: #a78bfa; }
+
+  /* Buttons */
+  .btn-area {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    margin-top: 24px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #ff6eb4, #d946ef);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 17px 44px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(217,70,239,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .btn-yes:hover {
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 8px 32px rgba(217,70,239,0.55);
+  }
+
+  .btn-yes:active { transform: translateX(-50%) scale(0.97); }
+
+  .btn-no {
+    background: rgba(255,255,255,0.09);
+    color: rgba(255,255,255,0.6);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 11px 26px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: 'Nunito Sans', sans-serif;
+    cursor: not-allowed;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    transition: left 0.15s ease, top 0.15s ease;
+  }
+
+  .no-comment {
+    color: #ff6eb4;
+    font-size: 0.82rem;
+    font-style: italic;
+    min-height: 26px;
+    margin-top: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Options grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .opt-btn {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 20px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .opt-icon { font-size: 2rem; }
+
+  .opt-label {
+    color: rgba(255,255,255,0.78);
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  .opt-btn:hover {
+    border-color: #ff6eb4;
+    background: rgba(255,110,180,0.12);
+    transform: translateY(-3px);
+  }
+
+  .opt-btn.selected {
+    border-color: #a78bfa;
+    background: rgba(167,139,250,0.18);
+  }
+
+  .next-btn {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 32px;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 6px;
+    box-shadow: 0 4px 18px rgba(124,58,237,0.35);
+    transition: transform 0.15s, opacity 0.2s;
+  }
+
+  .next-btn:hover:not(:disabled) { transform: scale(1.03); }
+  .next-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* Result */
+  .result-reveal { animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275); }
+
+  @keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .result-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #fbbf24;
+    margin-bottom: 6px;
+  }
+
+  .result-plan {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin: 18px 0;
+    text-align: left;
+  }
+
+  .plan-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 0.92rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .plan-row:last-child { border-bottom: none; }
+  .plan-row .icon { font-size: 1.2rem; width: 24px; }
+  .plan-row .key { color: rgba(255,255,255,0.45); min-width: 115px; }
+  .plan-row .val { font-weight: 800; font-family: 'Nunito', sans-serif; }
+  .val.pink { color: #ff6eb4; }
+  .val.purple { color: #c084fc; }
+  .val.green { color: #4ade80; }
+  .val.gold { color: #fbbf24; }
+
+  .see-you {
+    color: #ff6eb4;
+    font-size: 1.25rem;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    margin: 14px 0 8px;
+    display: block;
+  }
+
+  .binding {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.74rem;
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  .restart-link {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.76rem;
+    cursor: pointer;
+    margin-top: 16px;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .restart-link:hover { color: #ff6eb4; }
+
+  /* Confetti */
+  .confetti-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .cp {
+    position: absolute;
+    top: -20px;
+    animation: fall linear forwards;
+    border-radius: 2px;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="rainbow-bar"></div>
+<div class="confetti-wrap" id="confetti"></div>
+
+<div class="card" id="mainCard">
+
+  <!-- STEP 1 -->
+  <div id="step1">
+    <span class="big-emoji">😳</span>
+    <div class="steps-bar">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <h1>ok so real quick...<br>will you go on a <span>date</span><br>with me?</h1>
+    <p class="subtitle">i have been very normal about this. (i have not.)</p>
+    <div class="btn-area" id="btnArea">
+      <button class="btn-no" id="noBtn">no 🙅</button>
+      <button class="btn-yes" onclick="goStep2()">YES obviously 🥹</button>
+    </div>
+    <div class="no-comment" id="noComment"></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" style="display:none;">
+    <span class="big-emoji">🎉</span>
+    <div class="steps-bar">
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <h1>WAIT you said yes??<br><span>okay okay okay</span></h1>
+    <p class="subtitle">just one thing — what's your ideal date? (i'm definitely not already planning it)</p>
+    <div class="options-grid" id="dateOptions">
+      <div class="opt-btn" onclick="selectDate(this,'🍽️ fancy dinner')"><div class="opt-icon">🍽️</div><div class="opt-label">fancy dinner</div></div>
+      <div class="opt-btn" onclick="selectDate(this,'🎬 movie night')"><div class="opt-icon">🎬</div><div class="opt-label">movie night</div></div>
+      <div class="opt-btn" onclick="selectDate(this,'🌿 picnic outside')"><div class="opt-icon">🌿</div><div class="opt-label">picnic outside</div></div>
+      <div class="opt-btn" onclick="selectDate(this,'🎳 fun & games')"><div class="opt-icon">🎳</div><div class="opt-label">fun & games</div></div>
+      <div class="opt-btn" onclick="selectDate(this,'☕ coffee & vibes')"><div class="opt-icon">☕</div><div class="opt-label">coffee & vibes</div></div>
+      <div class="opt-btn" onclick="selectDate(this,'🎨 something artsy')"><div class="opt-icon">🎨</div><div class="opt-label">something artsy</div></div>
+    </div>
+    <button class="next-btn" id="nextBtn2" disabled onclick="goStep3()">ok noted, next →</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" style="display:none;">
+    <span class="big-emoji">📅</span>
+    <div class="steps-bar">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+    <h1>amazing. when are<br>you <span>free?</span></h1>
+    <p class="subtitle">i'm rearranging my entire schedule as we speak 🫡</p>
+    <div class="options-grid" id="timeOptions">
+      <div class="opt-btn" onclick="selectTime(this,'this weekend')"><div class="opt-icon">🤝</div><div class="opt-label">this weekend</div></div>
+      <div class="opt-btn" onclick="selectTime(this,'next week')"><div class="opt-icon">📆</div><div class="opt-label">next week</div></div>
+      <div class="opt-btn" onclick="selectTime(this,'pretty soon')"><div class="opt-icon">✨</div><div class="opt-label">pretty soon</div></div>
+      <div class="opt-btn" onclick="selectTime(this,'anytime for you')"><div class="opt-icon">🥺</div><div class="opt-label">anytime for you</div></div>
+    </div>
+    <button class="next-btn" id="nextBtn3" disabled onclick="goResult()">let's gooo →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" style="display:none;" class="result-reveal">
+    <span class="big-emoji" style="animation:none;">😘</span>
+    <div class="steps-bar">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+    </div>
+    <p class="result-title">IT'S A DATE!! 🎊💜🎉✨</p>
+    <p class="subtitle">thank god. i was so nervous i almost didn't ask. here's the plan:</p>
+    <div class="result-plan">
+      <div class="plan-row"><span class="icon">🚀</span><span class="key">what we're doing:</span><span class="val pink" id="rDate"></span></div>
+      <div class="plan-row"><span class="icon">📅</span><span class="key">when:</span><span class="val purple" id="rTime"></span></div>
+      <div class="plan-row"><span class="icon">💌</span><span class="key">planned by:</span><span class="val green">me (with zero chill)</span></div>
+      <div class="plan-row"><span class="icon">💫</span><span class="key">vibe check:</span><span class="val gold">immaculate, actually</span></div>
+    </div>
+    <span class="see-you">see you there 🌹</span>
+    <p class="binding">this quiz is legally, emotionally & spiritually binding. no backsies.</p>
+    <br>
+    <span class="restart-link" onclick="restart()">↩ start over (why would you though)</span>
+  </div>
+
+</div>
+
+<script>
+  let chosenDate = '', chosenTime = '', noCount = 0;
+
+  const noMessages = [
+    "nice try, the button said no to YOU 😂",
+    "lol it's literally running from you 💨",
+    "did the button just ghost you?? 👻",
+    "even the no is moving on 😭",
+    "it's not you it's… wait, yes it is 🤭",
+    "the no is allergic to being pressed 🤧",
+    "it literally said nope and dipped 💅",
+    "stop chasing the no, you're proving my point 😏",
+    "babe just press YES it's RIGHT THERE 🌹",
+    "the no is doing cardio rn 🏋️",
+    "it has somewhere to be. unlike you. press YES 💀",
+    "you've tried so many times… just say yes babe 🥺",
+    "the no button filed a restraining order 📋",
+    "it's running faster than your last excuse 🏃‍♀️"
+  ];
+
+  const noBtn = document.getElementById('noBtn');
+  const btnArea = document.getElementById('btnArea');
+
+  function randomPos() {
+    const aw = btnArea.offsetWidth, ah = btnArea.offsetHeight;
+    const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+    const nx = Math.floor(Math.random() * (aw - bw - 10)) + 5;
+    const ny = Math.floor(Math.random() * (ah - bh - 10)) + 5;
+    noBtn.style.left = nx + 'px';
+    noBtn.style.top = ny + 'px';
+    noBtn.style.transform = 'none';
+    const el = document.getElementById('noComment');
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = '';
+    el.textContent = noMessages[noCount % noMessages.length];
+    noCount++;
+  }
+
+  // Move away when mouse gets close
+  btnArea.addEventListener('mousemove', function(e) {
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = e.clientX - cx, dy = e.clientY - cy;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 80) randomPos();
+  });
+
+  // On mobile: auto-wiggle every 1.5s so she can see it moving
+  let mobileInterval = null;
+  function startMobileWiggle() {
+    if (mobileInterval) return;
+    mobileInterval = setInterval(randomPos, 1500);
+  }
+
+  // Detect touch device
+  if ('ontouchstart' in window) {
+    setTimeout(startMobileWiggle, 800);
+  }
+
+  // Also move on any touch anywhere near it
+  document.addEventListener('touchmove', function(e) {
+    const t = e.touches[0];
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    if (Math.abs(t.clientX - cx) < 100 && Math.abs(t.clientY - cy) < 100) randomPos();
+  });
+
+  function goStep2() {
+    if (mobileInterval) { clearInterval(mobileInterval); mobileInterval = null; }
+    document.getElementById('step1').style.display = 'none';
+    document.getElementById('step2').style.display = 'block';
+  }
+
+  function selectDate(el, val) {
+    document.querySelectorAll('#dateOptions .opt-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    chosenDate = val;
+    document.getElementById('nextBtn2').disabled = false;
+  }
+
+  function goStep3() {
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step3').style.display = 'block';
+  }
+
+  function selectTime(el, val) {
+    document.querySelectorAll('#timeOptions .opt-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    chosenTime = val;
+    document.getElementById('nextBtn3').disabled = false;
+  }
+
+  function goResult() {
+    document.getElementById('step3').style.display = 'none';
+    const r = document.getElementById('result');
+    r.style.display = 'block';
+    r.className = 'result-reveal';
+    document.getElementById('rDate').textContent = chosenDate;
+    document.getElementById('rTime').textContent = chosenTime;
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = ['#ff6eb4','#c084fc','#fbbf24','#4ade80','#60a5fa','#f87171','#fff'];
+    const wrap = document.getElementById('confetti');
+    wrap.innerHTML = '';
+    for (let i = 0; i < 100; i++) {
+      const p = document.createElement('div');
+      p.className = 'cp';
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      const size = Math.random() * 9 + 6;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+      p.style.animationDuration = (Math.random() * 2.5 + 2) + 's';
+      p.style.animationDelay = (Math.random() * 2) + 's';
+      wrap.appendChild(p);
+    }
+    setTimeout(() => wrap.innerHTML = '', 6000);
+  }
+
+  function restart() {
+    chosenDate = ''; chosenTime = ''; noCount = 0;
+    noBtn.style.left = '50%';
+    noBtn.style.top = '10px';
+    noBtn.style.transform = 'translateX(-50%)';
+    document.getElementById('noComment').textContent = '';
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('step1').style.display = 'block';
+    document.getElementById('nextBtn2').disabled = true;
+    document.getElementById('nextBtn3').disabled = true;
+    document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+    if ('ontouchstart' in window) setTimeout(startMobileWiggle, 800);
+  }
+</script>
+</body>
+</html>
